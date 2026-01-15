@@ -13,7 +13,8 @@ import {
   ShoppingCart, Settings, LogOut, Mail, Send, Trash2, 
   Eye, Globe, Palette, Lock, Menu, X, CheckCircle,
   MessageSquare, Package, ImagePlus, Tag, Upload,
-  User, Diamond, Crown, Calculator
+  User, Diamond, Crown, Calculator, Star, Heart,
+  Award, Shield, TrendingUp
 } from 'lucide-react'
 
 type Language = 'cs' | 'en'
@@ -518,11 +519,35 @@ function App() {
   return (
     <div className="min-h-screen" style={bgStyle}>
       <div className="min-h-screen bg-gradient-to-br from-slate-900/95 via-purple-900/90 to-slate-900/95">
-        {/* Animated background effects */}
+        {/* Premium animated background effects */}
         <div className="fixed inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse" />
-          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-pink-500/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
-          <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s' }} />
+          {/* Floating orbs */}
+          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-to-br from-purple-500/20 to-pink-500/10 rounded-full blur-3xl animate-pulse" />
+          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-gradient-to-br from-pink-500/15 to-purple-500/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
+          <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-gradient-to-br from-blue-500/10 to-cyan-500/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s' }} />
+          <div className="absolute top-10 right-1/3 w-48 h-48 bg-gradient-to-br from-yellow-500/10 to-amber-500/5 rounded-full blur-2xl animate-pulse" style={{ animationDelay: '0.5s' }} />
+          <div className="absolute bottom-1/3 left-10 w-32 h-32 bg-gradient-to-br from-emerald-500/10 to-teal-500/5 rounded-full blur-2xl animate-pulse" style={{ animationDelay: '1.5s' }} />
+          
+          {/* Floating diamond sparkles */}
+          <div className="absolute top-20 left-1/4 animate-bounce" style={{ animationDuration: '3s' }}>
+            <Diamond className="w-6 h-6 text-purple-400/30" />
+          </div>
+          <div className="absolute top-1/3 right-20 animate-bounce" style={{ animationDuration: '4s', animationDelay: '1s' }}>
+            <Sparkles className="w-5 h-5 text-yellow-400/40" />
+          </div>
+          <div className="absolute bottom-1/4 left-1/3 animate-bounce" style={{ animationDuration: '3.5s', animationDelay: '0.5s' }}>
+            <Star className="w-4 h-4 text-pink-400/30" />
+          </div>
+          <div className="absolute top-1/2 right-1/4 animate-bounce" style={{ animationDuration: '4.5s', animationDelay: '2s' }}>
+            <Diamond className="w-5 h-5 text-cyan-400/25" />
+          </div>
+          <div className="absolute bottom-20 right-1/3 animate-bounce" style={{ animationDuration: '3.2s', animationDelay: '1.5s' }}>
+            <Gem className="w-4 h-4 text-emerald-400/30" />
+          </div>
+          
+          {/* Gradient lines */}
+          <div className="absolute top-0 left-1/2 w-px h-full bg-gradient-to-b from-transparent via-purple-500/20 to-transparent" />
+          <div className="absolute top-1/2 left-0 w-full h-px bg-gradient-to-r from-transparent via-pink-500/20 to-transparent" />
         </div>
 
         <header className="border-b border-purple-500/20 bg-slate-900/80 backdrop-blur-xl sticky top-0 z-50 shadow-lg shadow-purple-500/5">
@@ -630,58 +655,120 @@ function App() {
         <main className={`container mx-auto px-4 py-8 relative z-10 transition-all duration-300 ${isPageTransitioning ? 'opacity-0 translate-y-4' : 'opacity-100 translate-y-0'}`}>
           {/* HOME - About Alex */}
           {currentView === 'home' && (
-            <div className="max-w-4xl mx-auto space-y-8">
-              <Card className="bg-slate-800/50 border-purple-500/30 backdrop-blur">
-                <CardHeader className="text-center">
-                  <div className="mx-auto w-32 h-32 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center mb-4">
-                    <User className="w-16 h-16 text-white" />
+            <div className="max-w-5xl mx-auto space-y-8">
+              {/* Hero Section */}
+              <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900/90 via-purple-900/80 to-slate-900/90 border border-purple-500/30 backdrop-blur-xl p-8 md:p-12">
+                <div className="absolute inset-0 bg-gradient-to-r from-purple-500/10 via-transparent to-pink-500/10" />
+                <div className="absolute top-4 right-4 flex gap-2">
+                  <div className="w-2 h-2 rounded-full bg-purple-400 animate-pulse" />
+                  <div className="w-2 h-2 rounded-full bg-pink-400 animate-pulse" style={{ animationDelay: '0.5s' }} />
+                  <div className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" style={{ animationDelay: '1s' }} />
+                </div>
+                
+                <div className="relative text-center">
+                  <div className="mx-auto w-36 h-36 bg-gradient-to-br from-purple-500 via-pink-500 to-purple-600 rounded-full flex items-center justify-center mb-6 shadow-2xl shadow-purple-500/30 ring-4 ring-purple-400/20">
+                    <div className="w-32 h-32 bg-gradient-to-br from-slate-800 to-slate-900 rounded-full flex items-center justify-center">
+                      <Diamond className="w-16 h-16 text-purple-400" />
+                    </div>
                   </div>
-                  <CardTitle className="text-3xl text-white">{t.welcomeTitle}</CardTitle>
-                  <CardDescription className="text-purple-300 text-lg">{t.welcomeSubtitle}</CardDescription>
+                  
+                  <div className="flex items-center justify-center gap-2 mb-4">
+                    <Sparkles className="w-5 h-5 text-yellow-400 animate-pulse" />
+                    <span className="text-yellow-400/80 text-sm font-medium tracking-wider uppercase">Premium Jewelry</span>
+                    <Sparkles className="w-5 h-5 text-yellow-400 animate-pulse" />
+                  </div>
+                  
+                  <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-white via-purple-200 to-white bg-clip-text text-transparent mb-4">{t.welcomeTitle}</h1>
+                  <p className="text-xl text-purple-300/90 mb-8">{t.welcomeSubtitle}</p>
+                  <p className="text-slate-300 text-lg leading-relaxed max-w-2xl mx-auto">{t.aboutDescription}</p>
+                </div>
+              </div>
+
+              {/* Stats Bar */}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="bg-gradient-to-br from-purple-900/50 to-slate-900/50 border border-purple-500/20 rounded-2xl p-4 text-center backdrop-blur-sm hover:border-purple-400/40 transition-all duration-300 hover:scale-105">
+                  <Award className="w-8 h-8 text-yellow-400 mx-auto mb-2" />
+                  <p className="text-2xl font-bold text-white">20+</p>
+                  <p className="text-purple-300/70 text-sm">{language === 'cs' ? 'Let zkusenosti' : 'Years Experience'}</p>
+                </div>
+                <div className="bg-gradient-to-br from-pink-900/50 to-slate-900/50 border border-pink-500/20 rounded-2xl p-4 text-center backdrop-blur-sm hover:border-pink-400/40 transition-all duration-300 hover:scale-105">
+                  <Diamond className="w-8 h-8 text-cyan-400 mx-auto mb-2" />
+                  <p className="text-2xl font-bold text-white">500+</p>
+                  <p className="text-pink-300/70 text-sm">{language === 'cs' ? 'Vyrobenych sperku' : 'Pieces Created'}</p>
+                </div>
+                <div className="bg-gradient-to-br from-cyan-900/50 to-slate-900/50 border border-cyan-500/20 rounded-2xl p-4 text-center backdrop-blur-sm hover:border-cyan-400/40 transition-all duration-300 hover:scale-105">
+                  <Heart className="w-8 h-8 text-pink-400 mx-auto mb-2" />
+                  <p className="text-2xl font-bold text-white">100%</p>
+                  <p className="text-cyan-300/70 text-sm">{language === 'cs' ? 'Spokojenost' : 'Satisfaction'}</p>
+                </div>
+                <div className="bg-gradient-to-br from-emerald-900/50 to-slate-900/50 border border-emerald-500/20 rounded-2xl p-4 text-center backdrop-blur-sm hover:border-emerald-400/40 transition-all duration-300 hover:scale-105">
+                  <Shield className="w-8 h-8 text-emerald-400 mx-auto mb-2" />
+                  <p className="text-2xl font-bold text-white">GIA</p>
+                  <p className="text-emerald-300/70 text-sm">{language === 'cs' ? 'Certifikace' : 'Certified'}</p>
+                </div>
+              </div>
+
+              {/* Services Section */}
+              <Card className="bg-slate-900/60 border-purple-500/20 backdrop-blur-xl overflow-hidden">
+                <div className="absolute inset-0 bg-gradient-to-br from-purple-500/5 via-transparent to-pink-500/5" />
+                <CardHeader className="text-center relative">
+                  <CardTitle className="text-2xl text-white flex items-center justify-center gap-3">
+                    <Star className="w-6 h-6 text-yellow-400" />
+                    {t.servicesTitle}
+                    <Star className="w-6 h-6 text-yellow-400" />
+                  </CardTitle>
                 </CardHeader>
-                <CardContent className="text-center">
-                  <p className="text-slate-300 text-lg leading-relaxed mb-8">{t.aboutDescription}</p>
-                  <Separator className="bg-purple-500/30 my-8" />
-                  <h3 className="text-xl font-semibold text-white mb-6">{t.servicesTitle}</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="p-4 bg-slate-700/50 rounded-lg border border-slate-600">
-                      <Diamond className="w-8 h-8 text-purple-400 mx-auto mb-2" />
-                      <p className="text-slate-300">{t.service1}</p>
+                <CardContent className="relative">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="group p-6 bg-gradient-to-br from-purple-900/40 to-slate-900/40 rounded-2xl border border-purple-500/20 hover:border-purple-400/50 transition-all duration-500 hover:shadow-lg hover:shadow-purple-500/20 hover:-translate-y-1">
+                      <div className="w-14 h-14 bg-gradient-to-br from-purple-500 to-purple-700 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                        <Diamond className="w-7 h-7 text-white" />
+                      </div>
+                      <h4 className="text-lg font-semibold text-white mb-2">{t.service1}</h4>
+                      <p className="text-slate-400 text-sm">{language === 'cs' ? 'Unikatni sperky na miru podle vasich predstav' : 'Unique custom jewelry made to your specifications'}</p>
                     </div>
-                    <div className="p-4 bg-slate-700/50 rounded-lg border border-slate-600">
-                      <Gem className="w-8 h-8 text-blue-400 mx-auto mb-2" />
-                      <p className="text-slate-300">{t.service2}</p>
+                    <div className="group p-6 bg-gradient-to-br from-blue-900/40 to-slate-900/40 rounded-2xl border border-blue-500/20 hover:border-blue-400/50 transition-all duration-500 hover:shadow-lg hover:shadow-blue-500/20 hover:-translate-y-1">
+                      <div className="w-14 h-14 bg-gradient-to-br from-blue-500 to-blue-700 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                        <TrendingUp className="w-7 h-7 text-white" />
+                      </div>
+                      <h4 className="text-lg font-semibold text-white mb-2">{t.service2}</h4>
+                      <p className="text-slate-400 text-sm">{language === 'cs' ? 'Certifikovane drahokamy pro investice' : 'Certified gemstones for investment purposes'}</p>
                     </div>
-                    <div className="p-4 bg-slate-700/50 rounded-lg border border-slate-600">
-                      <Settings className="w-8 h-8 text-green-400 mx-auto mb-2" />
-                      <p className="text-slate-300">{t.service3}</p>
+                    <div className="group p-6 bg-gradient-to-br from-emerald-900/40 to-slate-900/40 rounded-2xl border border-emerald-500/20 hover:border-emerald-400/50 transition-all duration-500 hover:shadow-lg hover:shadow-emerald-500/20 hover:-translate-y-1">
+                      <div className="w-14 h-14 bg-gradient-to-br from-emerald-500 to-emerald-700 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                        <Settings className="w-7 h-7 text-white" />
+                      </div>
+                      <h4 className="text-lg font-semibold text-white mb-2">{t.service3}</h4>
+                      <p className="text-slate-400 text-sm">{language === 'cs' ? 'Profesionalni opravy a upravy sperku' : 'Professional jewelry repairs and modifications'}</p>
                     </div>
-                    <div className="p-4 bg-slate-700/50 rounded-lg border border-slate-600">
-                      <MessageSquare className="w-8 h-8 text-yellow-400 mx-auto mb-2" />
-                      <p className="text-slate-300">{t.service4}</p>
+                    <div className="group p-6 bg-gradient-to-br from-amber-900/40 to-slate-900/40 rounded-2xl border border-amber-500/20 hover:border-amber-400/50 transition-all duration-500 hover:shadow-lg hover:shadow-amber-500/20 hover:-translate-y-1">
+                      <div className="w-14 h-14 bg-gradient-to-br from-amber-500 to-amber-700 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+                        <MessageSquare className="w-7 h-7 text-white" />
+                      </div>
+                      <h4 className="text-lg font-semibold text-white mb-2">{t.service4}</h4>
+                      <p className="text-slate-400 text-sm">{language === 'cs' ? 'Odborne poradenstvi a konzultace' : 'Expert consultation and advice'}</p>
                     </div>
                   </div>
-                  <div className="mt-8 flex flex-wrap justify-center gap-4">
-                    <Button onClick={() => setCurrentView('investment')} className="bg-purple-600 hover:bg-purple-700">
-                      <Diamond className="w-4 h-4 mr-2" />{t.investmentGems}
+                  
+                  <div className="mt-10 flex flex-wrap justify-center gap-4">
+                    <Button onClick={() => handleViewChange('investment')} className="bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-500 hover:to-purple-600 shadow-lg shadow-purple-500/30 px-6 py-3 text-lg transition-all duration-300 hover:scale-105">
+                      <Diamond className="w-5 h-5 mr-2" />{t.investmentGems}
                     </Button>
-                    <Button onClick={() => setCurrentView('calculator')} className="bg-green-600 hover:bg-green-700">
-                      <Calculator className="w-4 h-4 mr-2" />{t.customCalculator}
+                    <Button onClick={() => handleViewChange('calculator')} className="bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 shadow-lg shadow-emerald-500/30 px-6 py-3 text-lg transition-all duration-300 hover:scale-105">
+                      <Calculator className="w-5 h-5 mr-2" />{t.customCalculator}
                     </Button>
-                    <Button onClick={() => setCurrentView('contact')} variant="outline" className="border-purple-500 text-purple-400 hover:bg-purple-500/20">
-                      <Mail className="w-4 h-4 mr-2" />{t.contact}
+                    <Button onClick={() => handleViewChange('contact')} variant="outline" className="border-2 border-purple-500/50 text-purple-300 hover:bg-purple-500/20 hover:border-purple-400 px-6 py-3 text-lg transition-all duration-300 hover:scale-105">
+                      <Mail className="w-5 h-5 mr-2" />{t.contact}
                     </Button>
                   </div>
                 </CardContent>
               </Card>
-              <Card className="bg-slate-800/50 border-purple-500/30 backdrop-blur">
-                <CardContent className="py-4">
-                  <div className="flex items-center justify-center gap-2 text-slate-400">
-                    <Eye className="w-4 h-4" />
-                    <span>{t.viewCount}: {viewCount}</span>
-                  </div>
-                </CardContent>
-              </Card>
+
+              {/* View Counter */}
+              <div className="flex items-center justify-center gap-3 text-slate-500 bg-slate-900/30 rounded-full py-3 px-6 mx-auto w-fit border border-slate-700/50">
+                <Eye className="w-4 h-4" />
+                <span className="text-sm">{t.viewCount}: <span className="text-purple-400 font-semibold">{viewCount.toLocaleString()}</span></span>
+              </div>
             </div>
           )}
 
