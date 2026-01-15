@@ -319,6 +319,30 @@ const GEMSTONE_CUTS: Record<string, { multiplier: number; label: string }> = {
   cabochon: { multiplier: 0.65, label: 'Cabochon' },
 }
 
+const GEMSTONE_IMAGES: Record<string, string> = {
+  diamond: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="diamondGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%23ffffff"/><stop offset="50%" style="stop-color:%23e0e7ff"/><stop offset="100%" style="stop-color:%23c7d2fe"/></linearGradient></defs><polygon points="50,5 95,35 80,95 20,95 5,35" fill="url(%23diamondGrad)" stroke="%238b5cf6" stroke-width="1"/><polygon points="50,5 75,35 50,50 25,35" fill="%23f0f4ff" opacity="0.8"/><polygon points="25,35 50,50 20,95" fill="%23ddd6fe" opacity="0.6"/><polygon points="75,35 80,95 50,50" fill="%23c4b5fd" opacity="0.6"/><line x1="50" y1="50" x2="50" y2="95" stroke="%23a78bfa" stroke-width="0.5"/></svg>',
+  ruby: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="rubyGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%23fca5a5"/><stop offset="50%" style="stop-color:%23dc2626"/><stop offset="100%" style="stop-color:%23991b1b"/></linearGradient></defs><polygon points="50,5 95,35 80,95 20,95 5,35" fill="url(%23rubyGrad)" stroke="%23b91c1c" stroke-width="1"/><polygon points="50,5 75,35 50,50 25,35" fill="%23fecaca" opacity="0.7"/><polygon points="25,35 50,50 20,95" fill="%23f87171" opacity="0.5"/><polygon points="75,35 80,95 50,50" fill="%23ef4444" opacity="0.5"/></svg>',
+  sapphire: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="sapphireGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%2393c5fd"/><stop offset="50%" style="stop-color:%232563eb"/><stop offset="100%" style="stop-color:%231e40af"/></linearGradient></defs><polygon points="50,5 95,35 80,95 20,95 5,35" fill="url(%23sapphireGrad)" stroke="%231d4ed8" stroke-width="1"/><polygon points="50,5 75,35 50,50 25,35" fill="%23bfdbfe" opacity="0.7"/><polygon points="25,35 50,50 20,95" fill="%2360a5fa" opacity="0.5"/><polygon points="75,35 80,95 50,50" fill="%233b82f6" opacity="0.5"/></svg>',
+  emerald: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%2386efac"/><stop offset="50%" style="stop-color:%2316a34a"/><stop offset="100%" style="stop-color:%23166534"/></linearGradient></defs><rect x="15" y="10" width="70" height="80" rx="5" fill="url(%23emeraldGrad)" stroke="%2315803d" stroke-width="1"/><rect x="25" y="20" width="50" height="60" fill="%234ade80" opacity="0.3"/><line x1="25" y1="35" x2="75" y2="35" stroke="%2322c55e" stroke-width="0.5"/><line x1="25" y1="65" x2="75" y2="65" stroke="%2322c55e" stroke-width="0.5"/></svg>',
+  amethyst: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="amethystGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%23d8b4fe"/><stop offset="50%" style="stop-color:%239333ea"/><stop offset="100%" style="stop-color:%236b21a8"/></linearGradient></defs><polygon points="50,5 95,35 80,95 20,95 5,35" fill="url(%23amethystGrad)" stroke="%237c3aed" stroke-width="1"/><polygon points="50,5 75,35 50,50 25,35" fill="%23e9d5ff" opacity="0.7"/><polygon points="25,35 50,50 20,95" fill="%23c084fc" opacity="0.5"/><polygon points="75,35 80,95 50,50" fill="%23a855f7" opacity="0.5"/></svg>',
+  topaz: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="topazGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%2367e8f9"/><stop offset="50%" style="stop-color:%230891b2"/><stop offset="100%" style="stop-color:%23155e75"/></linearGradient></defs><polygon points="50,5 95,35 80,95 20,95 5,35" fill="url(%23topazGrad)" stroke="%230e7490" stroke-width="1"/><polygon points="50,5 75,35 50,50 25,35" fill="%23a5f3fc" opacity="0.7"/><polygon points="25,35 50,50 20,95" fill="%2322d3ee" opacity="0.5"/><polygon points="75,35 80,95 50,50" fill="%2306b6d4" opacity="0.5"/></svg>',
+  citrine: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="citrineGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%23fde047"/><stop offset="50%" style="stop-color:%23ca8a04"/><stop offset="100%" style="stop-color:%23a16207"/></linearGradient></defs><polygon points="50,5 95,35 80,95 20,95 5,35" fill="url(%23citrineGrad)" stroke="%23b45309" stroke-width="1"/><polygon points="50,5 75,35 50,50 25,35" fill="%23fef08a" opacity="0.7"/><polygon points="25,35 50,50 20,95" fill="%23facc15" opacity="0.5"/><polygon points="75,35 80,95 50,50" fill="%23eab308" opacity="0.5"/></svg>',
+  pearl: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="pearlGrad" cx="30%" cy="30%"><stop offset="0%" style="stop-color:%23ffffff"/><stop offset="50%" style="stop-color:%23f5f5f4"/><stop offset="100%" style="stop-color:%23d6d3d1"/></radialGradient></defs><circle cx="50" cy="50" r="40" fill="url(%23pearlGrad)" stroke="%23a8a29e" stroke-width="0.5"/><ellipse cx="35" cy="35" rx="15" ry="10" fill="%23ffffff" opacity="0.6"/></svg>',
+}
+
+const getGemstoneImage = (gemType: string): string => {
+  const type = gemType.toLowerCase()
+  if (type.includes('diamond') || type.includes('moissanite')) return GEMSTONE_IMAGES.diamond
+  if (type.includes('ruby')) return GEMSTONE_IMAGES.ruby
+  if (type.includes('sapphire')) return GEMSTONE_IMAGES.sapphire
+  if (type.includes('emerald')) return GEMSTONE_IMAGES.emerald
+  if (type.includes('amethyst')) return GEMSTONE_IMAGES.amethyst
+  if (type.includes('topaz') || type.includes('aquamarine')) return GEMSTONE_IMAGES.topaz
+  if (type.includes('citrine') || type.includes('yellow')) return GEMSTONE_IMAGES.citrine
+  if (type.includes('pearl')) return GEMSTONE_IMAGES.pearl
+  return GEMSTONE_IMAGES.diamond
+}
+
 const JEWELRY_TYPES: Record<string, { label: string; baseWeight: number; laborMultiplier: number; category: string }> = {
   ring_solitaire: { label: 'Solitaire Ring', baseWeight: 4, laborMultiplier: 1.0, category: 'rings' },
   ring_halo: { label: 'Halo Ring', baseWeight: 5, laborMultiplier: 1.5, category: 'rings' },
@@ -788,13 +812,14 @@ function App() {
                       {gemListings.map((listing) => (
                         <Card key={listing.id} className="bg-slate-700/50 border-slate-600 hover:border-purple-500 transition-all">
                           <CardContent className="p-4">
-                            {listing.image ? (
-                              <img src={listing.image} alt={listing.name} className="w-full h-48 object-cover rounded-lg mb-4" />
-                            ) : (
-                              <div className="w-full h-48 bg-slate-600 rounded-lg flex items-center justify-center mb-4">
-                                <Gem className="w-16 h-16 text-slate-400" />
-                              </div>
-                            )}
+                            <div className="w-full h-48 bg-gradient-to-br from-slate-700 to-slate-800 rounded-lg flex items-center justify-center mb-4 overflow-hidden relative group">
+                              {listing.image ? (
+                                <img src={listing.image} alt={listing.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                              ) : (
+                                <img src={getGemstoneImage(listing.name)} alt={listing.name} className="w-24 h-24 drop-shadow-2xl transition-transform duration-500 group-hover:scale-125 group-hover:rotate-12" />
+                              )}
+                              <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                            </div>
                             <h3 className="text-white font-semibold text-lg">{listing.name}</h3>
                             <p className="text-green-400 font-bold text-2xl my-2">${listing.price.toFixed(2)}</p>
                             <p className="text-slate-400 text-sm mb-2">{listing.carat} ct - {GEMSTONE_CUTS[listing.cut]?.label}</p>
